@@ -35,6 +35,14 @@ VOLUME = {
     "S": 32, "T": 61, "W": 170, "Y": 136, "V": 84,
 }
 
+# Net charge at pH 7
+CHARGE = {
+    "A": 0, "R": +1, "N": 0, "D": -1, "C": 0,
+    "Q": 0, "E": -1, "G": 0, "H": 0, "I": 0,
+    "L": 0, "K": +1, "M": 0, "F": 0, "P": 0,
+    "S": 0, "T": 0, "W": 0, "Y": 0, "V": 0
+}
+
 # Set of 20 standard amino acid single-letter codes
 AAs = set(IUPACData.protein_letters)
 # BLOSUM62 substitution matrix
@@ -114,9 +122,6 @@ def hydrophobicity_change(wt_aa, mut_aa):
 def volume_change(wt_aa, mut_aa):
     """Change in side-chain volume between WT and mutant.
 
-    Positive means a larger side chain forced into a pocket shaped for a
-    smaller one; negative leaves a cavity.
-
     Args:
         wt_aa (str): Single-letter code of WT amino acid.
         mut_aa (str): Single-letter code of mutant amino acid.
@@ -145,7 +150,7 @@ def volume_change(wt_aa, mut_aa):
 def blosum_score(wt_aa, mut_aa):
     """How often this swap occurs in related proteins, relative to chance.
 
-    Positive means evolution tolerates it more often than expected.
+    Positive means it is swapped more often than expected.
 
     Args:
         wt_aa (str): Single-letter code of WT amino acid.
@@ -168,3 +173,28 @@ def blosum_score(wt_aa, mut_aa):
 
     score = float(BLOSUM62[wt_aa, mut_aa])
     return score
+
+def charge_change(wt_aa, mut_aa):
+    """The change in charge at pH 7 between WT and mutant.
+
+    Args:
+        wt_aa (str): Single-letter code of WT amino acid.
+        mut_aa (str): Single-letter code of mutant amino acid.
+
+    Returns:
+        float: BLOSUM62 substitution score. 
+
+    Raises:
+        ValueError: If either code is not a standard single-letter amino acid code.
+        TypeError: If either argument is not a string.
+
+    Examples:
+        >>> charge_change("A", "R")
+        1
+        >>> blosum_score("M", "G")
+        0
+    """
+    wt_aa, mut_aa = standardise_AAs(wt_aa, mut_aa)
+
+    delta_charge = int(CHARGE[mut_aa] - CHARGE[wt_aa])
+    return delta_charge

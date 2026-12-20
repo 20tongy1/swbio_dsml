@@ -4,6 +4,7 @@ from AA_features import blosum_score
 from AA_features import hydrophobicity_change
 from AA_features import standardise_AAs
 from AA_features import volume_change
+from AA_features import charge_change
 
 
 # Test blosum score 
@@ -49,6 +50,22 @@ def test_volume_change(a, b, expect):
     assert output == expect
     assert volume_change(a, b) == volume_change(b, a) * -1
 
+# Test charge change
+@pytest.mark.parametrize("a, b, expect", [
+    ("r  ", "D", -2),
+    ("  k", "  E", -2),  
+    ("R", "A", -1),  
+    ("D", "A", +1), 
+    ("a", "R", +1),  
+    ("D", " K    ", +2),  
+    ("A", "G ",  0)
+])
+def test_volume_change(a, b, expect):
+    output = charge_change(a, b)
+    
+    assert output == expect
+    assert charge_change(a, b) == charge_change(b, a) * -1
+
 # Test standardise AAs
 @pytest.mark.parametrize("a, b, expect", [
     ("G", "G", ("G", "G")),
@@ -67,6 +84,7 @@ def test_standardise_AAs(a, b, expect):
     blosum_score,
     hydrophobicity_change,
     volume_change,
+    charge_change,
     standardise_AAs
 ])
 def test_function_errors(func):
