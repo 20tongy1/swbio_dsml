@@ -25,15 +25,12 @@ and Run All to ensure that the cells are run sequentially). `AA_features.py`
 must be within the same directory for the module to be imported correctly.
 
 The `GridSearchCV` step takes approximately 4.5 minutes, so please allow 5–10
-minutes for the code to run.
+minutes for the code to run. Should the analysis be run correctly, the best parameters should be
+`max_depth=15`, `min_samples_leaf=3`, the accuracy should be 0.625 and the
+macro F1 should be 0.536.
 
 Headings were added as markdown in the Jupyter Notebook for greater ease of navigation.
 
-## What you should see
-
-Should the analysis be run correctly, the best parameters should be
-`max_depth=15`, `min_samples_leaf=3`, the accuracy should be 0.625 and the
-macro F1 should be 0.536.
 
 ## Files
 
