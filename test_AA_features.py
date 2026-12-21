@@ -1,10 +1,6 @@
 import pytest
 
-from AA_features import blosum_score
-from AA_features import hydrophobicity_change
-from AA_features import standardise_AAs
-from AA_features import volume_change
-from AA_features import charge_change
+from AA_features import *
 
 
 # Test blosum score 
