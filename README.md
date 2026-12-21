@@ -44,4 +44,4 @@ macro F1 should be 0.536.
 
 ## Tests
 
-Tests were performed using `pytest`.
+Tests were performed using `pytest` (Requirements: `pip install pytest`).
